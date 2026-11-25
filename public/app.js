@@ -169,8 +169,8 @@
        <button class="resbtn" data-reserve aria-pressed="${!!b.reserved}" ${S.busy ? "disabled" : ""}>${b.reserved ? "Reserviert ✓ (antippen zum Aufheben)" : "Reservieren"}</button>
        ${b.reserved ? `<label class="hint" for="resnote">Für wen oder wann?</label><input id="resnote" type="text" value="${esc(b.note)}" placeholder="z. B. reserviert für Montag" maxlength="300">` : ""}
       </div>` : ""}
-      <div class="row" style="margin-top:16px"><button class="btn btn-ghost" data-edit="${b.id}">Bearbeiten</button>${S.role === "admin" ? `<button class="btn btn-danger" data-del>Löschen</button>` : ""}</div>
-      ${S.confirmDel ? `<div class="confirm"><span>Rad #${esc(b.nr)} wirklich löschen? Nur bei Fehleinträgen, sonst fehlt es in der Jahreszählung.</span><div class="row"><button class="btn btn-ghost" data-delno>Abbrechen</button><button class="btn btn-ink" data-delyes>Löschen</button></div></div>` : ""}
+      <div class="row" style="margin-top:16px"><button class="btn btn-ghost" data-edit="${b.id}">Bearbeiten</button><button class="btn btn-danger" data-del>Löschen</button></div>
+      ${S.confirmDel ? `<div class="confirm"><span>Rad #${esc(b.nr)} wirklich löschen? Das Rad und seine Fotos sind dann weg und zählen nicht mehr in der Statistik. Für Testeinträge oder geschlachtete Räder. Ausgegebene Räder bitte nicht löschen.</span><div class="row"><button class="btn btn-ghost" data-delno>Abbrechen</button><button class="btn btn-ink" data-delyes>Löschen</button></div></div>` : ""}
       <div style="height:100px"></div>
      </div></div>${nav("list")}`;
   }

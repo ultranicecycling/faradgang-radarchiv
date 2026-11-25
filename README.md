@@ -9,7 +9,8 @@ Internes Archiv der fertig reparierten Räder der Faradgang-Werkstatt. Nicht öf
 - Liste mit Suche und Filtern (Status, Größe, Rahmen), Statistik pro Jahr und Monat, Export als CSV.
 - „Schrauber:in“: Auswahl aus der Namensliste der Werkstatt, neue Namen direkt im Formular hinzufügen, nicht mehr aktive über „Namen bearbeiten“ rausnehmen.
 - Art und Extras sind danach sortiert, was am häufigsten eingetragen wird.
-- Zwei Passwörter: **Werkstatt** (anlegen, ändern, Status) und **Admin** (zusätzlich löschen).
+- Löschen (mit Rückfrage) dürfen alle, z. B. Testeinträge oder geschlachtete Räder.
+- Zwei Passwörter: **Werkstatt** und **Admin**. Beide dürfen dasselbe; das Admin-Passwort ist ein zweiter Schlüssel, den man getrennt ändern kann.
 
 ## Aufbau
 
@@ -35,7 +36,7 @@ Im Cloudflare-Dashboard, im selben Konto wie bikepacking.studio:
    Danach geht jeder Push auf `main` automatisch live.
 4. **Passwörter:** im Worker → Settings → Variables and Secrets → zwei **Secrets** anlegen:
    - `ARCHIV_PASSWORT`: das Passwort für alle in der Werkstatt
-   - `ADMIN_PASSWORT`: das Passwort für Admins (darf löschen). Optional.
+   - `ADMIN_PASSWORT`: zweites Passwort für Admins. Optional.
    Ohne `ARCHIV_PASSWORT` zeigt der Worker nur „Noch nicht eingerichtet“.
 5. **Adresse:** Zum Testen reicht die `…workers.dev`-Adresse, die Cloudflare anzeigt. Später unter Settings → Domains & Routes `archiv.faradgang.berlin` eintragen (geht direkt, wenn die Domain bei Cloudflare liegt, sonst einen CNAME beim Domain-Anbieter setzen).
 
@@ -71,7 +72,7 @@ Ein Bot in der Werkstatt-Signal-Gruppe, der Foto + Text automatisch als Rad anle
 | GET | `/api/bikes` | alle Räder |
 | POST | `/api/bikes` | Rad anlegen (Nummer wird vergeben) |
 | PATCH | `/api/bikes/:id` | Felder oder Status ändern; `status: "ausgegeben"` setzt `out_at` auf heute |
-| DELETE | `/api/bikes/:id` | löschen (nur Admin) |
+| DELETE | `/api/bikes/:id` | löschen (mit Fotos) |
 | POST | `/api/bikes/:id/fotos` | Foto hochladen (Body = Bild, `content-type: image/jpeg`), max. 4 pro Rad |
 | DELETE | `/api/bikes/:id/fotos/:key` | Foto entfernen |
 | GET | `/foto/:key` | Foto anzeigen (nur angemeldet) |

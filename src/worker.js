@@ -335,7 +335,6 @@ async function api(request, env, url, role) {
         return json({ bike: row(upd) });
       }
       if (m === "DELETE") {
-        if (role !== "admin") throw new HttpError(403, "Löschen dürfen nur Admins.");
         const photos = JSON.parse(cur.photos || "[]");
         if (photos.length) await env.FOTOS.delete(photos);
         await env.DB.prepare("DELETE FROM bikes WHERE id = ?").bind(id).run();
