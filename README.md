@@ -33,7 +33,7 @@ Im Cloudflare-Dashboard, im selben Konto wie bikepacking.studio:
 3. **Worker:** Workers & Pages → Create → **Import a repository** → `faradgang-radarchiv`.
    - Build command: leer lassen
    - Deploy command: `npx wrangler deploy`
-   Danach geht jeder Push auf `main` automatisch live.
+   Danach geht jeder Push auf `main` automatisch live. Baut Cloudflare nicht von selbst (Hinweis „disconnected from Git“): Settings → Builds → Disconnect und neu verbinden.
 4. **Passwörter:** im Worker → Settings → Variables and Secrets → zwei **Secrets** anlegen:
    - `ARCHIV_PASSWORT`: das Passwort für alle in der Werkstatt
    - `ADMIN_PASSWORT`: zweites Passwort für Admins. Optional.
