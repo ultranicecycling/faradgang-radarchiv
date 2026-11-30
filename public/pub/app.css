@@ -190,3 +190,5 @@ body.login-body{background:var(--black)}
 .install-steps .ico{vertical-align:-2px}
 .install-stats{margin:22px 0 0}
 .install-stats summary{cursor:pointer}
+.btn-danger-solid{background:#d7262b;color:#fff;border:0}
+.btn-danger-solid:disabled{opacity:.6}

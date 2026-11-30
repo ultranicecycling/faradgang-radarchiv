@@ -169,8 +169,9 @@
        <button class="resbtn" data-reserve aria-pressed="${!!b.reserved}" ${S.busy ? "disabled" : ""}>${b.reserved ? "Reserviert ✓ (antippen zum Aufheben)" : "Reservieren"}</button>
        ${b.reserved ? `<label class="hint" for="resnote">Für wen oder wann?</label><input id="resnote" type="text" value="${esc(b.note)}" placeholder="z. B. reserviert für Montag" maxlength="300">` : ""}
       </div>` : ""}
-      <div class="row" style="margin-top:16px"><button class="btn btn-ghost" data-edit="${b.id}">Bearbeiten</button><button class="btn btn-danger" data-del>Löschen</button></div>
-      ${S.confirmDel ? `<div class="confirm"><span>Rad #${esc(b.nr)} wirklich löschen? Das Rad und seine Fotos sind dann weg und zählen nicht mehr in der Statistik. Für Testeinträge oder geschlachtete Räder. Ausgegebene Räder bitte nicht löschen.</span><div class="row"><button class="btn btn-ghost" data-delno>Abbrechen</button><button class="btn btn-ink" data-delyes>Löschen</button></div></div>` : ""}
+      ${S.confirmDel
+        ? `<div class="confirm" id="confirmdel" style="margin-top:16px"><span><b>Rad #${esc(b.nr)} wirklich löschen?</b> Das Rad und seine Fotos sind dann weg und zählen nicht mehr in der Statistik. Für Testeinträge oder geschlachtete Räder. Ausgegebene Räder bitte nicht löschen.</span><div class="row"><button class="btn btn-ghost" data-delno>Abbrechen</button><button class="btn btn-danger-solid" data-delyes ${S.busy ? "disabled" : ""}>Ja, löschen</button></div></div>`
+        : `<div class="row" style="margin-top:16px"><button class="btn btn-ghost" data-edit="${b.id}">Bearbeiten</button><button class="btn btn-danger" data-del>Löschen</button></div>`}
       <div style="height:100px"></div>
      </div></div>${nav("list")}`;
   }
@@ -367,12 +368,13 @@
   }
 
   async function del() {
-    const b = byId(S.cur); if (!b) return;
+    const b = byId(S.cur); if (!b || S.busy) return;
+    S.busy = true; render(true);
     try {
       await api(`/api/bikes/${b.id}`, { method: "DELETE" });
       S.bikes = S.bikes.filter((x) => x.id !== b.id);
-      go("list"); toast(`Rad #${b.nr} gelöscht`);
-    } catch (e) { toast(e.message, true); }
+      S.busy = false; go("list"); toast(`Rad #${b.nr} gelöscht`);
+    } catch (e) { S.busy = false; render(true); toast("Löschen ging nicht: " + e.message, true); }
   }
 
   app.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.id === "form" && !S.busy) save(); });
@@ -428,7 +430,7 @@
     if ("reserve" in ds) toggleReserve();
     if (ds.fstatus) { readForm(); S.draft.status = ds.fstatus; render(true); }
     if (ds.edit) { S.draft = newDraft(byId(+ds.edit)); go("new"); }
-    if ("del" in ds) { S.confirmDel = true; render(true); }
+    if ("del" in ds) { S.confirmDel = true; render(true); const c = document.getElementById("confirmdel"); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" }); }
     if ("delno" in ds) { S.confirmDel = false; render(true); }
     if ("delyes" in ds) del();
     if (ds.color) { readForm(); S.draft.color = S.draft.color === ds.color ? "" : ds.color; render(true); }

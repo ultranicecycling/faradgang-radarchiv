@@ -335,9 +335,11 @@ async function api(request, env, url, role) {
         return json({ bike: row(upd) });
       }
       if (m === "DELETE") {
-        const photos = JSON.parse(cur.photos || "[]");
-        if (photos.length) await env.FOTOS.delete(photos);
         await env.DB.prepare("DELETE FROM bikes WHERE id = ?").bind(id).run();
+        // Fotos danach entfernen; klappt das nicht, ist das Rad trotzdem gelöscht
+        let photos = [];
+        try { photos = JSON.parse(cur.photos || "[]"); } catch (_) {}
+        if (photos.length) await env.FOTOS.delete(photos).catch((e) => console.error("Fotos nicht gelöscht", e));
         return json({ ok: true });
       }
     }
